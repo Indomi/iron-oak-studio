@@ -34,7 +34,6 @@
         radial-gradient(800px 460px at 88% 8%, rgba(251, 191, 36, 0.13), transparent 60%),
         var(--bg);
       line-height: 1.65;
-      overflow-x: hidden;
     }
     /* Subtle tactical grid overlay */
     .bg-grid {
@@ -127,7 +126,7 @@
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       gap: 36px;
       align-items: center;
     }
@@ -158,7 +157,7 @@
     }
     .hero h1 {
       margin: 0 0 14px;
-      font-size: clamp(32px, 4.6vw, 54px);
+      font-size: clamp(44px, 6.4vw, 82px);
       line-height: 1.12;
       font-weight: 900;
       letter-spacing: -0.5px;
@@ -213,76 +212,32 @@
     }
     .btn-ghost:hover { border-color: var(--border-hi); background: rgba(30, 41, 59, 0.95); transform: translateY(-2px); }
 
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .hero-tags span {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--border);
-      padding: 4px 11px;
-      border-radius: 8px;
-    }
-
-    /* Hero visual card */
     .hero-visual {
-      position: relative;
-      border-radius: 22px;
-      padding: 10px;
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.32), rgba(251, 191, 36, 0.25), rgba(15, 23, 42, 0.8));
-      box-shadow: 0 24px 64px rgba(2, 6, 23, 0.75);
+      margin: 0;
+      padding: 6px;
+      border: 1px solid var(--border-hi);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #23364a, #121a2a 54%, #463421);
+      box-shadow: 0 22px 72px rgba(0, 0, 0, .52);
     }
-    .hero-visual-inner {
-      position: relative;
-      border-radius: 15px;
-      overflow: hidden;
-      background: #020617;
-      aspect-ratio: 16 / 9;
-    }
-    .hero-visual-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .hero-visual img {
       display: block;
-      transition: transform .6s ease;
-    }
-    .hero-visual:hover .hero-visual-inner img { transform: scale(1.03); }
-    .hero-hud {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
+      width: 100%;
+      height: auto;
       border-radius: 12px;
-      background: rgba(7, 13, 25, 0.76);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .hero-hud strong { font-size: 14px; color: var(--gold); display: block; }
-    .hero-hud small { font-size: 11px; color: #cbd5e1; }
-    .hud-chip {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(74, 222, 128, 0.16);
-      color: var(--green);
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      white-space: nowrap;
+    .hero-visual figcaption {
+      margin: 6px 8px 1px;
+      color: var(--muted);
+      font: 600 12px/1.6 "Consolas", monospace;
+      letter-spacing: .14em;
     }
 
     /* Stats strip */
     .stats {
-      margin: 18px 0 54px;
+      margin: 28px 0 0;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
     .stat {
@@ -315,14 +270,6 @@
       gap: 16px;
       margin-bottom: 24px;
     }
-    .sec-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 6px;
-    }
     .sec-title { margin: 0; font-size: clamp(22px, 3vw, 32px); font-weight: 800; }
     .sec-sub { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
 
@@ -346,72 +293,48 @@
       transform: translateY(-3px);
       box-shadow: 0 16px 36px rgba(2, 6, 23, 0.45);
     }
-    .feat-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      margin-bottom: 14px;
-    }
     .feat h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
     .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
     /* Gallery */
     .gallery {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
+    .map-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .shot {
+      display: block;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
-      cursor: pointer;
-      transition: transform .25s, border-color .25s, box-shadow .25s;
+      transition: border-color .2s, box-shadow .2s;
     }
-    .shot:hover {
-      transform: translateY(-4px);
+    .shot:hover, .shot:focus-visible {
       border-color: var(--border-hi);
-      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, .6);
     }
-    .shot-img {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #020617;
-    }
-    .shot-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .shot img {
       display: block;
-      transition: transform .45s ease;
-    }
-    .shot:hover .shot-img img { transform: scale(1.05); }
-    .shot-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(7, 13, 25, 0.82);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      backdrop-filter: blur(6px);
+      width: 100%;
+      height: auto;
+      background: var(--bg-2);
     }
     .shot-cap {
-      padding: 12px 14px;
-      font-size: 13px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
       color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 700;
     }
+    .shot-cap::after { content: "↗" / ""; color: var(--cyan); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    section[id] { scroll-margin-top: 70px; }
 
     /* Studio Card */
     .studio-box {
@@ -467,54 +390,55 @@
 
     /* Lightbox */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(2, 6, 23, 0.92);
-      backdrop-filter: blur(10px);
-      display: none;
+      width: min(1100px, calc(100% - 28px));
+      max-width: none;
+      max-height: calc(100% - 28px);
+      padding: 12px;
+      border: 1px solid var(--border-hi);
+      border-radius: 16px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .lightbox::backdrop { background: rgba(2, 6, 23, .9); }
+    body:has(.lightbox[open]) { overflow: hidden; }
+    .lb-toolbar {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
     }
-    .lightbox.open { display: flex; }
-    .lb-inner {
-      max-width: 1080px;
-      width: 100%;
-      position: relative;
-      text-align: center;
-    }
+    .lb-controls { display: flex; gap: 8px; }
+
     .lb-inner img {
+      display: block;
       width: 100%;
-      max-height: 78vh;
+      height: auto;
+      max-height: 75vh;
       object-fit: contain;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      touch-action: pan-y pinch-zoom;
     }
-    .lb-caption { margin-top: 12px; font-size: 15px; color: #e2e8f0; font-weight: 600; }
-    .lb-close, .lb-nav {
-      position: absolute;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
+    .lb-caption { font-size: 15px; font-weight: 700; }
+    .lb-control {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--text);
       cursor: pointer;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
+      border-radius: 8px;
       font-size: 20px;
-      transition: background .2s;
     }
-    .lb-close:hover, .lb-nav:hover { background: var(--orange); color: #0b1120; }
-    .lb-close { top: -14px; right: -6px; width: 40px; height: 40px; }
-    .lb-prev { left: 10px; top: 45%; width: 42px; height: 42px; }
-    .lb-next { right: 10px; top: 45%; width: 42px; height: 42px; }
+    .lb-control:hover { border-color: var(--cyan); }
 
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 28px;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      text-align: center;
       transform: translateX(-50%) translateY(20px);
       background: #0f172a;
       color: var(--green);
@@ -533,9 +457,8 @@
     /* Responsive Mobile & Tablet */
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-      .stats { grid-template-columns: repeat(3, 1fr); }
       .bento { grid-template-columns: repeat(2, 1fr); }
-      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .map-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .nav-inner { padding: 10px 14px; }
@@ -550,19 +473,9 @@
       .stat { padding: 14px 10px; }
       .stat-num { font-size: 24px; }
       .bento { grid-template-columns: 1fr; gap: 12px; }
-      /* Mobile swipeable snap carousel for screenshots! */
-      .gallery {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 12px;
-        padding-bottom: 10px;
-        -webkit-overflow-scrolling: touch;
-      }
-      .shot {
-        flex: 0 0 84%;
-        scroll-snap-align: center;
-      }
+      .hero-visual { grid-row: 1; }
+      .gallery { grid-template-columns: minmax(0, 1fr); }
+      .map-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .studio-box {
         grid-template-columns: 1fr;
         text-align: center;
@@ -570,7 +483,12 @@
       }
       .studio-box img { width: 112px; height: 112px; margin: 0 auto; }
       .contact-row { justify-content: center; }
-      .lb-prev, .lb-next { width: 36px; height: 36px; font-size: 16px; }
+      .nav-cta, .chip-btn { min-height: 44px; }
+      .nav-cta { display: inline-flex; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -588,98 +506,69 @@
       </a>
       <nav class="nav-links">
         <a href="#features">核心玩法</a>
-        <a href="#gallery">实机画廊</a>
         <a href="#studio">关于我们</a>
         <a href="https://indomi.github.io/zero-extract-privacy/" target="_blank" rel="noopener">隐私政策</a>
-        <a class="nav-cta" href="#gallery">实机预览</a>
+        <a class="nav-cta" href="#gallery">实机画廊</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" aria-labelledby="game-title">
       <div class="hero-grid">
         <div>
-          <div class="pill"><span class="dot"></span> TapTap 测试筹备中 · 当前版本 v0.9.10</div>
-          <h1>《<span class="grad-text">零号撤离</span>》<br />萌系战术鸭纯单机搜打撤</h1>
-          <p class="hero-desc">
-            铁橡树工作室匠心打造的 2.5D 俯视角「搜打撤 + 肉鸽」单机手游。
-            没有老六、随时暂停、离线也能爽摸大红——潜入可掀顶室内主楼与地下战术地道，带走你的满载战利品！
-          </p>
+          <div class="pill"><span class="dot"></span> v0.9.20 测试版 · Android</div>
+          <h1 id="game-title" class="grad-text">零号撤离</h1>
+          <p class="hero-desc">带上战术鸭，从卫星指挥室选定战区。潜入五张 3D 大地图，搜集战利品，再搭直升机满载撤离。2.5D 俯视角搜打撤与肉鸽玩法，纯单机、零逼氪，随时可暂停。</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#gallery">🔥 查看最新实机画面</a>
-            <a class="btn-ghost" href="https://indomi.github.io/zero-extract-privacy/" target="_blank" rel="noopener">🛡️ 隐私合规声明</a>
-          </div>
-          <div class="hero-tags">
-            <span>纯单机离线可玩</span>
-            <span>普通行动不掉爱枪</span>
-            <span>随时暂停护肝</span>
-            <span>无强制插屏广告</span>
+            <a class="btn-primary" href="#gallery">查看 v0.9.20 实机</a>
+            <a class="btn-ghost" href="#maps">浏览地图原画</a>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="hero-visual-inner">
-            <img src="assets/hero.jpg" alt="零号撤离主视觉" />
-            <div class="hero-hud">
-              <div>
-                <strong>ZERO EXTRACT · 零号撤离</strong>
-                <small>Android · 2.5D 俯视角战术射击 · 约 40MB 轻量包体</small>
-              </div>
-              <span class="hud-chip">0 敏感权限</span>
-            </div>
-          </div>
-        </div>
+        <figure class="hero-visual">
+          <img src="assets/cover.webp"
+               srcset="assets/cover-640.webp 640w, assets/cover-960.webp 960w, assets/cover.webp 1920w"
+               sizes="(max-width: 960px) calc(100vw - 54px), (max-width: 1180px) 56vw, 650px"
+               width="1920" height="1080" fetchpriority="high" alt="《零号撤离》战术鸭主题主视觉" />
+          <figcaption lang="en">ZERO EXTRACT</figcaption>
+        </figure>
       </div>
-
       <div class="stats">
-        <div class="stat"><div class="stat-num">5</div><div class="stat-label">风格迥异大地图</div></div>
-        <div class="stat"><div class="stat-num">16</div><div class="stat-label">现代枪械深度改枪</div></div>
-        <div class="stat"><div class="stat-num">40+</div><div class="stat-label">肉鸽芯片与羁绊</div></div>
-        <div class="stat"><div class="stat-num">117</div><div class="stat-label">手绘战利品道具</div></div>
-        <div class="stat"><div class="stat-num">18</div><div class="stat-label">3D 大红荣誉展柜</div></div>
+        <div class="stat"><div class="stat-num">5</div><div class="stat-label">3D 战术大地图</div></div>
+        <div class="stat"><div class="stat-num">2.5 秒</div><div class="stat-label">直升机撤离演出</div></div>
+        <div class="stat"><div class="stat-num">18</div><div class="stat-label">3D 大红收藏</div></div>
+        <div class="stat"><div class="stat-num">8</div><div class="stat-label">TapTap 成就</div></div>
       </div>
     </section>
 
     <section class="sec" id="features">
       <div class="sec-hdr">
-        <div>
-          <div class="sec-kicker">TACTICAL GAMEPLAY</div>
-          <h2 class="sec-title">专为手机单机打磨的战术爽感</h2>
-          <p class="sec-sub">3–5 分钟一局，融合空间潜行博弈、深度改枪与满载撤离的多巴胺循环。</p>
-        </div>
+        <h2 class="sec-title">核心玩法</h2>
       </div>
-
       <div class="bento">
         <article class="feat">
-          <div class="feat-icon">🏢</div>
-          <h3>可进出大场景室内 + 屋顶掀开</h3>
-          <p>5 张地图核心主楼均支持无缝推门进出，进屋自动平滑掀顶展现多房间隔断、货架掩体与室内保险箱，结合墙后声纹雷达打出立体 CQB。</p>
+          <h3>5 张 3D 战术大地图</h3>
+          <p>从雾港废厂一路深入黑金科研岛。推门进入可掀顶的建筑，利用货架与隔墙周旋，或经地下地道绕开追兵。</p>
         </article>
         <article class="feat">
-          <div class="feat-icon">🕳️</div>
-          <h3>实景地下战术地道网络</h3>
-          <p>每图布置 3 处警戒井口连通地下管道暗道，既能借地道绕后伏击首领、甩开重装追兵，还能摸到隐藏走私补给箱直奔撤离点。</p>
+          <h3>卫星指挥室与全屏战术蓝图</h3>
+          <p>出发前在卫星指挥室选定战区，进场后打开全屏战术蓝图，查看战场布局并规划撤离路线。</p>
         </article>
         <article class="feat">
-          <div class="feat-icon">🌿</div>
-          <h3>3D 互动潜行草丛与环境机制</h3>
-          <p>钻入草丛进入「隐匿中」状态，AI 侦测距离骤降 65%。叠加废厂蒸汽、移动龙门吊、暴风雪热饮、沙漠流沙与科研岛 EMP 脉冲，每图截然不同。</p>
+          <h3>2.5 秒电影感直升机撤离</h3>
+          <p>带着满包战利品抵达撤离点，在直升机起飞的实机过场中为本次行动收尾。</p>
         </article>
         <article class="feat">
-          <div class="feat-icon">🔫</div>
-          <h3>16 枪 5 槽改枪 + 3 套一键配装</h3>
-          <p>从 M4A1、Vector 到 AWM 狙击与 AA-12 全自动霰弹，搭配 4 级穿甲弹与烟雾/闪光/手雷，支持 3 套配装方案一键换装补给。</p>
+          <h3>18 件 3D 大红检视展柜</h3>
+          <p>收集金翼钻冕王冠等 18 件稀有大红，将它们陈列在展柜，逐件检视 3D 模型与细节。</p>
         </article>
         <article class="feat">
-          <div class="feat-icon">⚡</div>
-          <h3>40 枚肉鸽芯片 + 4 类战术撤离</h3>
-          <p>局内击败敌人三选一肉鸽芯片凑齐 5 大流派羁绊；常规撤离、600 币呼叫 3D 黄金直升机、拉闸通电或丢包 2 秒轻装脱身任你抉择。</p>
+          <h3>纯单机，零逼氪</h3>
+          <p>离线也能搜打撤，随时暂停。搭配枪械配件与局内肉鸽芯片，用自己的节奏完成每一局。</p>
         </article>
         <article class="feat">
-          <div class="feat-icon">☕</div>
-          <h3>生活化特勤处 + 零数值纯外观</h3>
-          <p>4 种动态天气（含夜战枪灯手电）、41 份原声 BGM/音效、特勤咖啡角与可互动宠物鸭，普通行动阵亡保留爱枪，绝不卖数值。</p>
+          <h3>接入 TapTap 官方服务</h3>
+          <p>联网登录 TapTap 后可使用官方云存档、查看排行榜，并解锁 8 项成就。</p>
         </article>
       </div>
     </section>
@@ -687,37 +576,58 @@
     <section class="sec" id="gallery">
       <div class="sec-hdr">
         <div>
-          <div class="sec-kicker">IN-GAME SCREENSHOTS</div>
-          <h2 class="sec-title">真实实机画面一览</h2>
-          <p class="sec-sub">点击任意图片放大浏览（手机端支持左右滑动切换）。</p>
+          <h2 class="sec-title">v0.9.20 实机画廊</h2>
+          <p class="sec-sub">点按图片放大，使用方向键、箭头按钮或左右滑动切换。</p>
         </div>
       </div>
+      <div class="gallery">
+        <a class="shot" href="assets/01-satellite-command.webp">
+          <img src="assets/01-satellite-command.webp" width="960" height="540" loading="lazy" decoding="async" alt="卫星指挥室中显示地图与行动路线的选图界面" />
+          <span class="shot-cap">卫星指挥室选图</span>
+        </a>
+        <a class="shot" href="assets/02-freight-terminal.webp">
+          <img src="assets/02-freight-terminal.webp" width="960" height="540" loading="lazy" decoding="async" alt="锈铁货运港中由集装箱和港口设施构成的 3D 场景" />
+          <span class="shot-cap">锈铁货运港 · 3D 实景</span>
+        </a>
+        <a class="shot" href="assets/03-field-atlas.webp">
+          <img src="assets/03-field-atlas.webp" width="960" height="540" loading="lazy" decoding="async" alt="行动中打开的全屏战术大地图" />
+          <span class="shot-cap">全屏战术蓝图</span>
+        </a>
+        <a class="shot" href="assets/04-extraction-flight.webp">
+          <img src="assets/04-extraction-flight.webp" width="960" height="540" loading="lazy" decoding="async" alt="直升机起飞撤离的实机过场" />
+          <span class="shot-cap">直升机撤离过场</span>
+        </a>
+      </div>
+    </section>
 
-      <div class="gallery" id="galleryGrid">
-        <figure class="shot" data-idx="0">
-          <div class="shot-img"><img src="assets/shot-1.jpg" loading="lazy" alt="黑金科研岛机甲司令鸭Boss战" /><span class="shot-tag">绝密行动</span></div>
-          <figcaption class="shot-cap">黑金科研岛 · 双阶段机甲司令鸭过载 Boss 战</figcaption>
-        </figure>
-        <figure class="shot" data-idx="1">
-          <div class="shot-img"><img src="assets/shot-2.jpg" loading="lazy" alt="大场景室内屋顶掀开与声纹雷达" /><span class="shot-tag">室内掀顶</span></div>
-          <figcaption class="shot-cap">一号装配主车间 · 屋顶平滑掀开 + 墙后声纹回波</figcaption>
-        </figure>
-        <figure class="shot" data-idx="2">
-          <div class="shot-img"><img src="assets/shot-3.jpg" loading="lazy" alt="实景地下战术地道" /><span class="shot-tag">地下暗道</span></div>
-          <figcaption class="shot-cap">实景地下战术地道 · 三井口连通与隐藏走私箱</figcaption>
-        </figure>
-        <figure class="shot" data-idx="3">
-          <div class="shot-img"><img src="assets/shot-4.jpg" loading="lazy" alt="3D互动草丛潜行隐匿" /><span class="shot-tag">草丛潜行</span></div>
-          <figcaption class="shot-cap">3D 战术潜行草丛 · 「隐匿中」蹲草绕怪伏击</figcaption>
-        </figure>
-        <figure class="shot" data-idx="4">
-          <div class="shot-img"><img src="assets/shot-5.jpg" loading="lazy" alt="生活化特勤处与宠物鸭" /><span class="shot-tag">特勤处</span></div>
-          <figcaption class="shot-cap">特勤咖啡角 · 霓虹墙、靶场、荣誉展柜与宠物鸭</figcaption>
-        </figure>
-        <figure class="shot" data-idx="5">
-          <div class="shot-img"><img src="assets/shot-6.jpg" loading="lazy" alt="金翼钻冕王冠大红出货" /><span class="shot-tag">18件大红</span></div>
-          <figcaption class="shot-cap">绝密大红出货扫光 · 金翼钻冕王冠与 3D 展柜</figcaption>
-        </figure>
+    <section class="sec" id="maps">
+      <div class="sec-hdr">
+        <div>
+          <h2 class="sec-title">五大战区地图原画</h2>
+          <p class="sec-sub">点按图片放大，使用方向键、箭头按钮或左右滑动切换。</p>
+        </div>
+      </div>
+      <div class="gallery map-gallery">
+        <a class="shot" href="assets/map_1.webp">
+          <img src="assets/map_1-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="雾港废厂地图原画" />
+          <span class="shot-cap">雾港废厂</span>
+        </a>
+        <a class="shot" href="assets/map_2.webp">
+          <img src="assets/map_2-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="锈铁货运港地图原画" />
+          <span class="shot-cap">锈铁货运港</span>
+        </a>
+        <a class="shot" href="assets/map_3.webp">
+          <img src="assets/map_3-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="雪峰雷达站地图原画" />
+          <span class="shot-cap">雪峰雷达站</span>
+        </a>
+        <a class="shot" href="assets/map_4.webp">
+          <img src="assets/map_4-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="赤沙绿洲前哨地图原画" />
+          <span class="shot-cap">赤沙绿洲前哨</span>
+        </a>
+        <a class="shot" href="assets/map_5.webp">
+          <img src="assets/map_5-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="黑金科研岛地图原画" />
+          <span class="shot-cap">黑金科研岛</span>
+        </a>
       </div>
     </section>
 
@@ -746,59 +656,88 @@
     <a href="https://indomi.github.io/zero-extract-privacy/" target="_blank" rel="noopener">隐私政策</a>
   </footer>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbCap">
     <div class="lb-inner">
-      <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
-      <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
-      <img id="lbImg" src="" alt="" />
-      <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
-      <div class="lb-caption" id="lbCap"></div>
+      <div class="lb-toolbar">
+        <span class="lb-caption" id="lbCap" aria-live="polite"></span>
+        <div class="lb-controls">
+          <button class="lb-control" id="lbPrev" aria-label="上一张">‹</button>
+          <button class="lb-control" id="lbNext" aria-label="下一张">›</button>
+          <form method="dialog">
+            <button class="lb-control" aria-label="关闭" autofocus>×</button>
+          </form>
+        </div>
+      </div>
+      <img id="lbImg" width="960" height="540" alt="" />
     </div>
-  </div>
+  </dialog>
 
-  <div class="toast" id="toast">已复制邮箱 indomi126@gmail.com</div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script>
-    const shots = [
-      { src: 'assets/shot-1.jpg', cap: '黑金科研岛 · 双阶段机甲司令鸭过载 Boss 战（绝密行动）' },
-      { src: 'assets/shot-2.jpg', cap: '一号装配主车间 · 屋顶平滑掀开 + 墙后声纹回波' },
-      { src: 'assets/shot-3.jpg', cap: '实景地下战术地道 · 三井口连通与隐藏走私箱' },
-      { src: 'assets/shot-4.jpg', cap: '3D 战术潜行草丛 · 「隐匿中」蹲草绕怪伏击' },
-      { src: 'assets/shot-5.jpg', cap: '特勤咖啡角 · ZERO EXTRACT 霓虹墙、荣誉展柜与宠物鸭' },
-      { src: 'assets/shot-6.jpg', cap: '绝密大红出货扫光 · 金翼钻冕王冠与 3D 展柜' }
-    ];
-    let cur = 0;
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbCap = document.getElementById('lbCap');
+    const lightbox = document.getElementById('lightbox');
+    const preview = document.getElementById('lbImg');
+    const caption = document.getElementById('lbCap');
+    let shots = [];
+    let current = 0;
+    let touchStart;
 
-    function showShot(i) {
-      cur = (i + shots.length) % shots.length;
-      lbImg.src = shots[cur].src;
-      lbImg.alt = shots[cur].cap;
-      lbCap.textContent = shots[cur].cap;
-      lb.classList.add('open');
+    function showShot(index) {
+      current = (index + shots.length) % shots.length;
+      const shot = shots[current];
+      preview.src = shot.href;
+      preview.alt = shot.querySelector('img').alt;
+      caption.textContent = shot.querySelector('.shot-cap').textContent;
     }
-    document.querySelectorAll('.shot').forEach(el => {
-      el.addEventListener('click', () => showShot(Number(el.dataset.idx)));
+
+    document.querySelectorAll('.gallery').forEach(gallery => {
+      const links = [...gallery.querySelectorAll('.shot')];
+      links.forEach((link, index) => {
+        link.addEventListener('click', event => {
+          if (!lightbox.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          shots = links;
+          touchStart = undefined;
+          showShot(index);
+          lightbox.showModal();
+        });
+      });
     });
-    document.getElementById('lbClose').onclick = () => lb.classList.remove('open');
-    document.getElementById('lbPrev').onclick = (e) => { e.stopPropagation(); showShot(cur - 1); };
-    document.getElementById('lbNext').onclick = (e) => { e.stopPropagation(); showShot(cur + 1); };
-    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove('open'); };
-    document.addEventListener('keydown', (e) => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') lb.classList.remove('open');
-      if (e.key === 'ArrowLeft') showShot(cur - 1);
-      if (e.key === 'ArrowRight') showShot(cur + 1);
+
+    document.getElementById('lbPrev').onclick = () => showShot(current - 1);
+    document.getElementById('lbNext').onclick = () => showShot(current + 1);
+    lightbox.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showShot(current - 1);
+      if (event.key === 'ArrowRight') showShot(current + 1);
+    });
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    preview.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      touchStart = event.clientX;
+    });
+    preview.addEventListener('pointercancel', () => { touchStart = undefined; });
+    preview.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary || touchStart === undefined) return;
+      const distance = event.clientX - touchStart;
+      touchStart = undefined;
+      if (Math.abs(distance) >= 48) showShot(current + (distance < 0 ? 1 : -1));
     });
 
     const toast = document.getElementById('toast');
-    document.getElementById('copyEmailBtn').onclick = () => {
-      navigator.clipboard?.writeText('indomi126@gmail.com');
+    let toastTimer;
+    document.getElementById('copyEmailBtn').onclick = async () => {
+      const email = 'indomi126@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        toast.textContent = `已复制邮箱 ${email}`;
+      } catch {
+        toast.textContent = `请手动复制邮箱 ${email}`;
+      }
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     };
   </script>
 </body>
